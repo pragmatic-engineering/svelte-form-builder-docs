@@ -23,7 +23,7 @@
     "@astrojs/svelte": "^9.1.7",
     "@docsearch/css": "^5.3.0",
     "@docsearch/react": "^5.3.0",
-    "@pragmatic-engineering/svelte-form-builder-community": "^2.0.2",
+    "@pragmatic-engineering/svelte-form-builder-community": "^2.0.3",
     "@types/node": "^26.6.12",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
