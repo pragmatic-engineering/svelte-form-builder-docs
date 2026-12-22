@@ -65,10 +65,21 @@ import LeftSidebar from '../components/LeftSidebar/LeftSidebar.astro';
 			.buttons_pzbO{
 				/* margin-top: 25px; */
 				display: flex;
+				flex-wrap: wrap;
 				justify-content: center;
 				align-items: center;
-				/* gap: 3rem;	 */
-				margin: 7px;			
+				gap: 12px;
+				margin: 7px;
+				padding: 0 16px;
+			}
+
+			.hero-copy {
+				margin: 4px auto 0;
+				padding: 0 20px;
+				max-width: 720px;
+				color: #dbe4df;
+				font-size: 16px;
+				line-height: 1.5;
 			}
 		
 			.get-started {
@@ -88,11 +99,24 @@ import LeftSidebar from '../components/LeftSidebar/LeftSidebar.astro';
 				background: #45ba4b;
 				color: #2b3137;
 			}
+
+			.get-started-secondary {
+				border-color: rgba(255, 255, 255, 0.55);
+				color: #fff;
+			}
+
+			.get-started-secondary:hover {
+				background: #fff;
+				border-color: #fff;
+				color: #222;
+			}
 			.npm-command{
 				border-radius: 3px;
 			}
 			.center{
 				display: flex;
+				flex-direction: column;
+				align-items: center;
 				justify-content: center;
 				text-align: center;
 			}
@@ -137,12 +161,13 @@ import LeftSidebar from '../components/LeftSidebar/LeftSidebar.astro';
 <header class="hero hero--primary heroBanner_UJJx" >
 	<div class="container">
 		<div class="center">
-			<h2 class="subheading">The <span class="highlight">No-Code Form Builder</span> for Svelte JS</h2>
+			<h2 class="subheading">The <span class="highlight">no-code form builder</span> for Svelte</h2>
+			<p class="hero-copy">A typed, tested, touch-friendly builder for Svelte 5.</p>
 		</div>
 		<div class="buttons_pzbO">
-					
 			<a class="get-started" href="/en/intro/docs">Get started</a>
-			</div>
+			<a class="get-started get-started-secondary" href="/en/intro/install">Installation &amp; licensing</a>
+		</div>
 
 			
 			
@@ -159,11 +184,9 @@ import LeftSidebar from '../components/LeftSidebar/LeftSidebar.astro';
 			<svg  fill="#45ba4b" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" ><!--! Font Awesome Pro 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path d="M576 416L64 416c-17.7 0-32 14.3-32 32s14.3 32 32 32l512 0c17.7 0 32-14.3 32-32s-14.3-32-32-32zm22.6-137.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L512 274.7 512 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 210.7-41.4-41.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0l96-96zm-320-45.3c-12.5-12.5-32.8-12.5-45.3 0L192 274.7 192 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 210.7L86.6 233.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3z"/></svg>
 		</div>
 	</div>
-	
-</div>
 
 <div style="display:contents">
-	<FormBuilderWrapper options={{}} marginTop={'2.5rem'} client:load />
+	<FormBuilderWrapper options={{ formDefinition: [] }} marginTop={'2.5rem'} client:load />
 </div>
 
 <aside id="grid-left" class="grid-sidebar" title="Site Navigation">

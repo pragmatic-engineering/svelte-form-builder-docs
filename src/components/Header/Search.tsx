@@ -1,18 +1,15 @@
 /** @jsxImportSource react */
 import { useState, useCallback, useRef } from 'react';
 import { ALGOLIA } from '../../config';
-import '@docsearch/css';
+import '@docsearch/react/style';
 import './Search.css';
 
 import { createPortal } from 'react-dom';
-import * as docSearchReact from '@docsearch/react';
-
-/** FIXME: This is still kinda nasty, but DocSearch is not ESM ready. */
-const DocSearchModal =
-	docSearchReact.DocSearchModal || (docSearchReact as any).default.DocSearchModal;
-const useDocSearchKeyboardEvents =
-	docSearchReact.useDocSearchKeyboardEvents ||
-	(docSearchReact as any).default.useDocSearchKeyboardEvents;
+import {
+	DocSearchModal,
+	useDocSearchKeyboardEvents,
+	type DocSearchHit
+} from '@docsearch/react';
 
 export default function Search() {
 	const [isOpen, setIsOpen] = useState(false);
@@ -27,20 +24,12 @@ export default function Search() {
 		setIsOpen(false);
 	}, [setIsOpen]);
 
-	const onInput = useCallback(
-		(e) => {
-			setIsOpen(true);
-			setInitialQuery(e.key);
-		},
-		[setIsOpen, setInitialQuery]
-	);
-
 	useDocSearchKeyboardEvents({
 		isOpen,
 		onOpen,
 		onClose,
-		onInput,
-		searchButtonRef,
+		isAskAiActive: false,
+		onAskAiToggle: () => {}
 	});
 
 	return (
@@ -73,19 +62,19 @@ export default function Search() {
 						initialQuery={initialQuery}
 						initialScrollY={window.scrollY}
 						onClose={onClose}
-						indexName={ALGOLIA.indexName}
 						appId={ALGOLIA.appId}
 						apiKey={ALGOLIA.apiKey}
-						transformItems={(items) => {
+						indices={[ALGOLIA.indexName]}
+						transformItems={(items: DocSearchHit[]) => {
 							return items.map((item) => {
 								// We transform the absolute URL into a relative URL to
-								// work better on localhost, preview URLS.
+								// work better on localhost and preview URLs.
 								const a = document.createElement('a');
 								a.href = item.url;
 								const hash = a.hash === '#overview' ? '' : a.hash;
 								return {
 									...item,
-									url: `${a.pathname}${hash}`,
+									url: `${a.pathname}${hash}`
 								};
 							});
 						}}

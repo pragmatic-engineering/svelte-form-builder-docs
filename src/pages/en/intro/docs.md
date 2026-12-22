@@ -1,10 +1,10 @@
 ---
 title: Introduction
-description: Docs intro
+description: Introduction to Svelte Form Builder
 layout: ../../../layouts/MainLayout.astro
 ---
 
-FormBuilder is a No-Code Form Builder for <a href='https://svelte.dev/' target="_blank">Svelte JS</a>. Out of the box it supports a wide range of Components and provides capability to easily integrate new custom components. The library is fully typed with TypeScript.
+Svelte Form Builder is a no-code/low-code drag-and-drop form builder for <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer">Svelte</a>. It provides a complete visual builder, 33 components, condition management, and a fully typed TypeScript API. Teams can create, edit, preview, export, and import forms, and extend the builder with custom components.
 
 ## Solutions to fit any need
 
@@ -18,24 +18,34 @@ FormBuilder is a No-Code Form Builder for <a href='https://svelte.dev/' target="
 
 ## Features
 
-- Create, Edit, Preview Forms
-- Export/Import Form Definitions
-- Custom Validations
-- Custom Attributes
-- Themes & Custom Styling
-- Responsive Forms
-- Super easy to extend and plugin your own components
+- Create, edit, and preview forms
+- Export and import form definitions
+- Custom validation and attributes
+- Themes and custom styling
+- Responsive forms for desktop and mobile
+- Extend with custom components
+- Typed TypeScript API
 
-## Goals
+## Why Svelte Form Builder
 
-### Build Faster
+### Built for maintainable Svelte applications
 
-Out of the box rich functionality and the ability to turn projects around in a fraction of the time it would normally take. Helps you get products to market faster with fewer headaches.
+Svelte Form Builder is designed as long-lived application infrastructure, not a one-off form template. The library targets Svelte 5 and TypeScript, keeps form definitions separate from rendering, and provides documented extension points for custom components, validation, serialization, and property-panel controls.
 
-### Bridge Gaps
+### Designed for real users and devices
 
-Allows business leaders and analysts in the organizations to easily take a hands-on approach to addressing their needs while allowing IT to provide minimal oversight.
+The builder supports desktop and touch workflows. Mobile layouts provide touch-sized actions and bottom sheets, and common interactions include keyboard controls, focus-visible styles, and clear close and cancel behavior. Rendered forms are responsive across screen sizes.
 
-### Resource Gaps
+### Reduce delivery and maintenance effort
 
-There are not enough traditional software developers. Why not allow everyone to take part of the app development process, regardless of experience. By increasing the number of people who are able to contribute, it relieves some pressure from the backlog and IT becomes less of a bottle-neck.
+Building a form builder once is only part of the work. Validation rules, conditional behavior, layout editing, component properties, and version upgrades must keep working as products evolve. Svelte Form Builder provides these capabilities out of the box and keeps form definitions portable through export and import.
+
+### Let domain teams contribute safely
+
+Business analysts and operational teams can assemble and adjust forms without owning application code. Engineering teams keep control of components, validation rules, styling, and extension points. This reduces the backlog on development teams while preserving technical oversight.
+
+## Open source
+
+Svelte Form Builder is open source under [GPL-3.0](/en/license/gpl3). All components and features are part of the single Community package.
+
+See [Installation](/en/intro/install) for setup instructions.

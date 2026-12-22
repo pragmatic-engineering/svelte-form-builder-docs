@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ComponentOptions_ as ComponentOptions, Field_ as Field, FormTab_ as FormTab } from "@pragmatic-engineering/svelte-form-builder-enterprise";
+  import type { ComponentOptions_ as ComponentOptions, Field_ as Field, FormTab_ as FormTab } from "@pragmatic-engineering/svelte-form-builder-community";
   export let componentOptions: ComponentOptions;
   export let field: Field;
   export let tab: FormTab;

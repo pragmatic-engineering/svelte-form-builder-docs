@@ -6,14 +6,20 @@ layout: ../../../layouts/MainLayout.astro
 
 ### Property
 
-- {frontmatter.description}
+- `{frontmatter.description}`
 
 ### Purpose
 
-- Sets the default View
+- Sets the initial view.
 
-### Uses
+### Values
 
-- The **Build** view is where form definition is built
-- The **Preview** view is where you can preview the form but still use some special tools
-- The **Review** view is used to render the form for production use
+- `build` — Build and edit the form definition.
+- `preview` — Render the form and use preview tools such as Validate, Serialize, and Reset.
+- `render` — Render the form for production use.
+- `settings` — Open the Settings view when enabled.
+- `conditions` — Open the Conditions view.
+
+### Default
+
+- `build`

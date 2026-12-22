@@ -1,22 +1,21 @@
 ---
 import { Code } from 'astro/components';
-import CopyButton from './CopyButton.svelte'
+import CopyButton from './CopyButton.svelte';
 
 interface Props {
   code?: string;
-  hideCopyButton?:boolean
+  hideCopyButton?: boolean;
 }
 
-const { code , hideCopyButton} = Astro.props;
-
+const { code = '', hideCopyButton = false } = Astro.props as Props;
 ---
 
 <CopyButton text={code} {hideCopyButton} client:load>
-    <Code code={code} theme={'slack-dark'} wrap={true} lang="ts" />
+  <Code code={code} theme={'slack-dark'} wrap={true} lang="ts" />
 </CopyButton>
 
 <style>
-  :global(pre){
+  :global(pre) {
     max-width: 1000px !important;
   }
 </style>

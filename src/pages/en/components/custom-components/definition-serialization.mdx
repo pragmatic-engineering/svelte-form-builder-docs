@@ -5,12 +5,14 @@ layout: ../../../../layouts/MainLayout.astro
 ---
 
 import FormBuilderWrapper from "../../../../components/Common/FormBuilderWrapper.svelte";
-import Demo from "./custom-components.svelte";
+import Demo from "./_custom-components.svelte";
 
 ### Overview
 
-If you would like to perform custom definition serialization for your component, add the following method
+To control how a custom component is written into the exported form definition, export a `customFormDefinitionSerialization()` function that returns the field definition to store.
 
 ```ts
-export function customFormDefinitionSerialization() {}
+export function customFormDefinitionSerialization(): Field {
+  return field;
+}
 ```

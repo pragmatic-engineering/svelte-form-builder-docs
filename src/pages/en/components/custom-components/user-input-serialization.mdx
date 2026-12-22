@@ -5,12 +5,18 @@ layout: ../../../../layouts/MainLayout.astro
 ---
 
 import FormBuilderWrapper from "../../../../components/Common/FormBuilderWrapper.svelte";
-import Demo from "./custom-components.svelte";
+import Demo from "./_custom-components.svelte";
 
 ### Overview
 
-Custom components don't or cant always bind to the htmlAttribute.value property. In order to get the user data (the data the user fills out), these components can implement a customGetUserData() method which will return its data.
+Custom components cannot always bind to the `htmlAttributes.value` property. To return the data a user fills in, a custom component can export a `customGetUserData()` function. If the component also needs to restore data, export `customSetUserData(data)`.
 
 ```ts
-export function customGetUserData() {}
+export function customGetUserData() {
+  return field.htmlAttributes.value;
+}
+
+export function customSetUserData(data: unknown) {
+  field.htmlAttributes.value = data;
+}
 ```

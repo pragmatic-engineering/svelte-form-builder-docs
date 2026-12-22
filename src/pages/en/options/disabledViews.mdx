@@ -6,18 +6,28 @@ layout: ../../../layouts/MainLayout.astro
 
 ### Property
 
-- {frontmatter.description}
+- `{frontmatter.description}`
 
 ### Purpose
 
-- Disables certain views
+- Disables selected views and view controls.
+
+### Example
 
 ```ts
 {
   disabledViews: {
     tools: false,
     render: false,
-    settings: false
-  },
+    settings: false,
+    conditions: false
+  }
 }
 ```
+
+### Notes
+
+- `render: true` hides the Preview view.
+- `settings: true` hides the Settings view.
+- `conditions: true` hides the Conditions view.
+- `tools: true` hides the tools button in Build and Preview.

@@ -5,7 +5,7 @@ layout: ../../../../layouts/MainLayout.astro
 ---
 
 import FormBuilderWrapper from "../../../../components/Common/FormBuilderWrapper.svelte";
-import Demo from "./custom-components.svelte";
+import Demo from "./_custom-components.svelte";
 
 ### Overview
 
@@ -15,9 +15,9 @@ Creating a Custom Component is easy. Let's walk through some simple examples.
 
 1. Create <i> /src/components/ExampleTestCustomComponents/Custom1-Marquee.svelte</i>
 
-```ts
+```svelte
 <script lang="ts">
-  import type { ComponentOptions, Field, FormTab } from "@pragmatic-engineering/svelte-form-builder-enterprise";
+  import type { ComponentOptions_ as ComponentOptions, Field_ as Field, FormTab_ as FormTab } from "@pragmatic-engineering/svelte-form-builder-community";
   export let componentOptions: ComponentOptions;
   export let field: Field;
   export let tab: FormTab;
@@ -38,15 +38,15 @@ Creating a Custom Component is easy. Let's walk through some simple examples.
 
 ```svelte
 <script lang="ts">
-  import { ComponentLabel, convertDataAttributes, GroupSlot } from "@pragmatic-engineering/svelte-form-builder-[flavor]";
-  import type { ComponentOptions, Field, FormTab, ValidationResult } from "@pragmatic-engineering/svelte-form-builder-[flavor]/Utils/types";
+  import { ComponentLabel, convertDataAttributes, GroupSlot } from "@pragmatic-engineering/svelte-form-builder-community";
+  import type { ComponentOptions_ as ComponentOptions, Field_ as Field, FormTab_ as FormTab, ValidationResult_ as ValidationResult } from "@pragmatic-engineering/svelte-form-builder-community";
   export let componentOptions: ComponentOptions;
   export let field: Field;
   export let tab: FormTab;
 </script>
 
-<GroupSlot>
-  <ComponentLabel field="{field}" />
+<GroupSlot bind:field>
+  <ComponentLabel {field} />
 
   <input {...field.htmlAttributes}
   {...convertDataAttributes(field.dataAttributes)}

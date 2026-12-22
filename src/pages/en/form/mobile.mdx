@@ -1,0 +1,33 @@
+---
+title: Mobile and Touch
+description: Building forms on small screens and touch devices
+layout: ../../../layouts/MainLayout.astro
+---
+
+The form builder adapts to narrow screens. Rendered forms are responsive at every size, and the Build view now provides touch-friendly controls when the viewport is 900px wide or less.
+
+### Add a field
+
+1. Select **Add field** in the bottom action dock.
+2. Choose a field from the **Add field** bottom sheet. The sheet supports category filters and search.
+3. The new field is added after the selected field and is selected automatically.
+4. Tap **Close**, tap the backdrop, or press **Escape** to dismiss the sheet without adding a field.
+
+### Select and edit a field
+
+- Tap a field in the stage to select it. The selected field stays highlighted.
+- The bottom action dock shows the selected field name and the actions **Up**, **Down**, **Duplicate**, and **Delete**.
+- Tap **Edit field** to open the property editor as a bottom sheet.
+- Tap **Close properties**, the backdrop, or press **Escape** to close the property sheet.
+
+### Reorder fields
+
+- Use **Up** and **Down** in the action dock for predictable, one-step moves across fields and rows.
+- Drag the grip handle on the selected field to reorder it with touch or a pointer. The stage shows a drop indicator before or after the target field and scrolls near the top and bottom edges.
+- When `disableDragNDropComponents` is enabled, the drag handle is hidden and the quick menu drag actions are disabled.
+
+### Desktop behavior
+
+On wider screens, the component palette stays pinned on the right side of the stage. Hover over a field or select it to show the quick menu with edit, move up, move down, duplicate, and delete actions. Drag and drop remains available for fields and tabs.
+
+The selected field and overlay panels close automatically when leaving the Build view. Reduced-motion preferences shorten or disable builder transitions.

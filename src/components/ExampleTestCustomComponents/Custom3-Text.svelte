@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { ComponentLabel, convertDataAttributes, GroupSlot } from "@pragmatic-engineering/svelte-form-builder-enterprise";
-  import type { ComponentOptions_ as ComponentOptions, Field_ as Field, FormTab_ as FormTab, ValidationResult } from "@pragmatic-engineering/svelte-form-builder-enterprise";
+  import { ComponentLabel, convertDataAttributes, GroupSlot } from "@pragmatic-engineering/svelte-form-builder-community";
+  import type { ComponentOptions_ as ComponentOptions, Field_ as Field, FormTab_ as FormTab, ValidationResult_ as ValidationResult } from "@pragmatic-engineering/svelte-form-builder-community";
   export let componentOptions: ComponentOptions;
   export let field: Field;
   export let tab: FormTab;

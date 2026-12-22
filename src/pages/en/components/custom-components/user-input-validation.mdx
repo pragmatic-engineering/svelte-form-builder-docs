@@ -5,7 +5,7 @@ layout: ../../../../layouts/MainLayout.astro
 ---
 
 import FormBuilderWrapper from "../../../../components/Common/FormBuilderWrapper.svelte";
-import Demo from "./custom-components.svelte";
+import Demo from "./_custom-components.svelte";
 
 ### Overview
 
@@ -19,8 +19,8 @@ export function validateUserInput(): ValidationResult {}
 
 ```svelte
 <script lang="ts">
-  import { ComponentLabel, convertDataAttributes, GroupSlot } from "@pragmatic-engineering/svelte-form-builder-[flavor]";
-  import type { ComponentOptions, Field, FormTab, ValidationResult } from "@pragmatic-engineering/svelte-form-builder-[flavor]/Utils/types";
+  import { ComponentLabel, convertDataAttributes, GroupSlot } from "@pragmatic-engineering/svelte-form-builder-community";
+  import type { ComponentOptions_ as ComponentOptions, Field_ as Field, FormTab_ as FormTab, ValidationResult_ as ValidationResult } from "@pragmatic-engineering/svelte-form-builder-community";
   export let componentOptions: ComponentOptions;
   export let field: Field;
   export let tab: FormTab;
@@ -32,8 +32,8 @@ export function validateUserInput(): ValidationResult {}
   }
 </script>
 
-<GroupSlot>
-  <ComponentLabel field="{field}" />
+<GroupSlot bind:field>
+  <ComponentLabel {field} />
 
   <input {...field.htmlAttributes} {...convertDataAttributes(field.dataAttributes)} type="text" bind:value="{field.htmlAttributes.value}" />
 </GroupSlot>

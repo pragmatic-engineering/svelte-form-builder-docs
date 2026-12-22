@@ -5,12 +5,14 @@ layout: ../../../../layouts/MainLayout.astro
 ---
 
 import FormBuilderWrapper from "../../../../components/Common/FormBuilderWrapper.svelte";
-import Demo from "./custom-components.svelte";
+import Demo from "./_custom-components.svelte";
 
 ### Overview
 
-If you would like to perform a custom reset (the Preview Tool) for your component, add the following method
+To reset a custom component when the Preview **Reset** tool runs, export a `customReset()` function.
 
 ```ts
-export function customReset() {}
+export function customReset() {
+  field.htmlAttributes.value = field.defaultValue;
+}
 ```

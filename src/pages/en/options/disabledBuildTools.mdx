@@ -6,19 +6,23 @@ layout: ../../../layouts/MainLayout.astro
 
 ### Property
 
-- {frontmatter.description}
+- `{frontmatter.description}`
 
 ### Purpose
 
-- Disables certain Build Tools
+- Disables selected buttons in the Build tools menu.
+
+### Example
 
 ```ts
 {
   disabledBuildTools: {
     getData: false,
     validateDefinition: false,
+    exportDefinition: false,
+    importDefinition: false,
     clearCurrentTab: false,
     clearData: false
-  },
+  }
 }
 ```

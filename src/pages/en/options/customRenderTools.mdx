@@ -6,15 +6,17 @@ layout: ../../../layouts/MainLayout.astro
 
 ### Property
 
-- {frontmatter.description}
+- `{frontmatter.description}`
 
 ### Purpose
 
-- Provide a way to create custom Preview tool buttons
+- Adds custom buttons to the Preview tools.
+
+### Example
 
 ```ts
 {
-  customBuildTools: [
+  customRenderTools: [
     {
       buttonText: 'Surprise Me',
       onClick: (params) => {
@@ -24,3 +26,5 @@ layout: ../../../layouts/MainLayout.astro
   ],
 }
 ```
+
+The string returned by `onClick` is shown as HTML in the tools content area.

@@ -4,24 +4,14 @@ description: Build Tools
 layout: ../../../layouts/MainLayout.astro
 ---
 
-These Tools can be used while the **BUILD** view is active
+These tools are available while the **Build** view is active.
 
 <img src="/tools/build-tools.PNG" />
 
-- Show Definition
-  Shows the entire definition
-
-- Validate Definition
-  Test any custom definition validation
-
-- Export Definition
-  Returns a json file of the form definition
-
-- Import Definition
-  Imports a form definition from a previous file export
-
-- Clear Current Tab
-  Clears the current active tab of all fields
-
-- Clear All Tabs
-  Clears all tabs
+- **Show Definition** shows the serialized builder options, including the form definition and conditions.
+- **Validate Definition** runs any custom definition validation.
+- **Export Definition** downloads the form definition as a JSON file.
+- **Import Definition** loads a previously exported JSON definition.
+- **Clear Current Tab** removes all fields from the active tab.
+- **Clear All Tabs** removes all tabs and creates a new empty tab.
+- **Custom build tools** appear below the built-in buttons when `customBuildTools` is configured.

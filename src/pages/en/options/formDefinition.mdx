@@ -6,8 +6,29 @@ layout: ../../../layouts/MainLayout.astro
 
 ### Property
 
-- {frontmatter.description}
+- `{frontmatter.description}`
 
 ### Purpose
 
-- Structure where the form definition is held
+- Holds the initial form definition. The builder edits this structure and `DefinitionManager.getData()` exports it as JSON.
+
+### Shape
+
+```ts
+formDefinition: [
+  {
+    tab: { id: "one", tabOrder: 1, label: "One" },
+    rows: [
+      {
+        rowID: 1,
+        fields: [{ componentName: "Text", htmlAttributes: {} }]
+      }
+    ]
+  }
+]
+```
+
+### Notes
+
+- Each tab holds rows, and each row holds one or more fields.
+- If you omit `formDefinition`, the builder starts with no definition.

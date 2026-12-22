@@ -6,8 +6,24 @@ layout: ../../../layouts/MainLayout.astro
 
 ### Property
 
-- {frontmatter.description}
+- `{frontmatter.description}`
 
 ### Purpose
 
-- Default behavior and styles for Component Selection
+- Sets the initial behavior and styles for Component Selection.
+
+### Example
+
+```ts
+{
+  componentSelectionOptions: {
+    defaultPoppedOut: false,
+    defaultPoppedOutStyle: {}
+  }
+}
+```
+
+### Notes
+
+- `defaultPoppedOut: true` starts the component palette as a floating, draggable panel.
+- `defaultPoppedOutStyle` accepts CSS properties to apply when the palette starts popped out.

@@ -3,6 +3,9 @@
   "type": "module",
   "version": "0.0.1",
   "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev --host ",
     "start": "astro dev",
@@ -13,24 +16,26 @@
   },
   "dependencies": {
     "@algolia/client-search": "^4.13.1",
-    "@astrojs/mdx": "^1.1.2",
-    "@astrojs/preact": "^3.0.1",
-    "@astrojs/react": "^3.0.3",
-    "@astrojs/svelte": "^4.0.3",
-    "@docsearch/css": "^3.1.0",
-    "@docsearch/react": "^3.1.0",
-    "@pragmatic-engineering/svelte-form-builder-enterprise": "1.0.19",
-    "@types/node": "^18.0.0",
-    "@types/react": "^17.0.45",
-    "@types/react-dom": "^18.0.0",
-    "astro": "^3.3.2",
-    "preact": "^10.7.3",
-    "react": "^18.1.0",
-    "react-dom": "^18.1.0",
-    "svelte": "^4.2.2",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/svelte": "^9.1.7",
+    "@docsearch/css": "^5.3.0",
+    "@docsearch/react": "^5.3.0",
+    "@pragmatic-engineering/svelte-form-builder-community": "^2.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "astro": "^7.5.3",
+    "preact": "^11.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "svelte": "^5.63.0",
+    "tabulator-tables": "^5.5.2",
     "tippy.js": "^6.3.7"
   },
   "devDependencies": {
-    "typescript": "^5.2.2"
+    "typescript": "^6.0.3"
   }
 }

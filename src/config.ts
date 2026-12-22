@@ -1,15 +1,15 @@
 export const SITE = {
   title: "Documentation",
-  description: "Documentation for a No-code Drag n Drop Form Builder for Svelte.",
+  description: "Documentation for Svelte Form Builder, a no-code drag-and-drop form builder for Svelte.",
   defaultLanguage: "en_US",
 };
 
 export const OPEN_GRAPH = {
   image: {
-    src: "https://github.com/withastro/astro/blob/main/assets/social/banner.jpg?raw=true",
-    alt: "astro logo on a starry expanse of space," + " with a purple saturn-like planet floating in the right foreground",
+    src: "/default-og-image.png",
+    alt: "Svelte Form Builder documentation",
   },
-  twitter: "astrodotbuild",
+  twitter: "",
 };
 
 // This is the type of the frontmatter you put in the docs markdown files.
@@ -28,7 +28,7 @@ export const KNOWN_LANGUAGES = {
 } as const;
 export const KNOWN_LANGUAGE_CODES = Object.values(KNOWN_LANGUAGES);
 
-export const GITHUB_EDIT_URL = `https://github.com/withastro/astro/tree/main/examples/docs`;
+export const GITHUB_EDIT_URL = `https://github.com/PragmaticEngineering/svelte-form-builder-docs/tree/master`;
 
 export const COMMUNITY_INVITE_URL = `https://astro.build/chat`;
 
@@ -53,6 +53,7 @@ export const SIDEBAR: Sidebar = {
       { text: "builderAPIEvents", link: "en/options/builderAPIEvents" },
       { text: "componentOptions", link: "en/options/componentOptions" },
       { text: "componentSelectionOptions", link: "en/options/componentSelectionOptions" },
+      { text: "conditions", link: "en/options/conditions" },
       { text: "confirmRemoveField", link: "en/options/confirmRemoveField" },
       { text: "confirmRemoveTab", link: "en/options/confirmRemoveTab" },
       { text: "customBuildTools", link: "en/options/customBuildTools" },
@@ -74,11 +75,13 @@ export const SIDEBAR: Sidebar = {
       { text: "styling", link: "en/options/styling" },
       { text: "tabDataAttributes", link: "en/options/tabDataAttributes" },
       { text: "theme", link: "en/options/theme" },
+      { text: "toastOptions", link: "en/options/toastOptions" },
       { text: "view", link: "en/options/view" },
     ],
     Form: [
       { text: "Tabs", link: "en/form/tabs" },
       { text: "Form Stage", link: "en/form/form-stage" },
+      { text: "Mobile and Touch", link: "en/form/mobile" },
     ],
     "Standard Components": [
       { text: "Audio", link: "en/components/standard/Audio" },
@@ -110,12 +113,12 @@ export const SIDEBAR: Sidebar = {
       { text: "Video", link: "en/components/standard/Video" },
       { text: "Week", link: "en/components/standard/Week" },
     ],
-    "Pro Components": [
-      { text: "AutoComplete", link: "en/components/pro/AutoComplete" },
-      { text: "Matrix", link: "en/components/pro/Matrix" },
-      { text: "Rich Text", link: "en/components/pro/Rich-Text" },
-      { text: "Signature", link: "en/components/pro/Signature" },
-      { text: "Table", link: "en/components/pro/Table" },
+    "Advanced Components": [
+      { text: "AutoComplete", link: "en/components/advanced/AutoComplete" },
+      { text: "Matrix", link: "en/components/advanced/Matrix" },
+      { text: "Rich Text", link: "en/components/advanced/Rich-Text" },
+      { text: "Signature", link: "en/components/advanced/Signature" },
+      { text: "Table", link: "en/components/advanced/Table" },
     ],
     "Custom Components": [
       { text: "Custom Components", link: "en/components/custom-components/custom-components" },
@@ -178,7 +181,6 @@ export const SIDEBAR: Sidebar = {
     ],
     Licensing: [
       { text: "GPL-3.0", link: "en/license/gpl3" },
-      { text: "Commercial", link: "en/license/commercial" },
       { text: "Third Party Notices", link: "en/license/notices" },
     ],
 

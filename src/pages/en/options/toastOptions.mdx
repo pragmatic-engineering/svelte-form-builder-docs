@@ -1,0 +1,67 @@
+---
+title: Toast Options
+description: toastOptions
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+- Configures the toast notifications that appear after builder actions such as adding, moving, duplicating, or deleting a field.
+
+### Type
+
+```ts
+type ToastConfig = {
+  enabled?: boolean; // Set to false to stop showing toasts
+  duration?: number; // Auto-dismiss delay in milliseconds. Set to 0 to keep toasts open until dismissed
+  closeButton?: boolean; // Show a close button on all toasts
+  position?: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+  richColors?: boolean; // Use a color per toast type
+};
+```
+
+### Examples
+
+Auto-dismiss after 2 seconds:
+
+```svelte
+<FormBuilder options={{ formDefinition: [], toastOptions: { duration: 2000 } }} />
+```
+
+Do not show toasts:
+
+```svelte
+<FormBuilder options={{ formDefinition: [], toastOptions: { enabled: false } }} />
+```
+
+Keep toasts open until the user closes them:
+
+```svelte
+<FormBuilder options={{ formDefinition: [], toastOptions: { duration: 0 } }} />
+```
+
+### Default
+
+- `enabled`: `true`
+- `duration`: `4000`
+- `closeButton`: `true`
+- `position`: `bottom-center`
+- `richColors`: `true`
+
+### Programmatic use
+
+The exported `toast` helper accepts the same configuration:
+
+```ts
+import { toast } from '@pragmatic-engineering/svelte-form-builder-community';
+
+toast.configure({ duration: 1500 });
+toast.configure({ enabled: false });
+
+// Per-toast override. Duration 0 keeps the toast open.
+toast.success('Saved', { duration: 0 });
+```

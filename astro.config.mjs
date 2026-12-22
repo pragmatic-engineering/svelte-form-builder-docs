@@ -1,21 +1,15 @@
 import { defineConfig } from "astro/config";
 import preact from "@astrojs/preact";
-import react from "@astrojs/react";
 import svelte from "@astrojs/svelte";
 
 import mdx from "@astrojs/mdx";
-
-// https://astro.build/config
-
-// https://astro.build/config
 
 // https://astro.build/config
 export default defineConfig({
   integrations: [
   // Enable Preact to support Preact JSX components.
   preact(),
-  // Enable React for the Algolia search component.
-  //react(),
+  // Search is currently disabled; React support can be re-enabled with @astrojs/react.
   svelte(), mdx()],
   markdown: {
     shikiConfig: {
@@ -34,9 +28,18 @@ export default defineConfig({
     optimizeDeps: {
       exclude: ["astro"]
     },
+    resolve: {
+      noExternal: [
+        "@pragmatic-engineering/svelte-form-builder-community",
+        "tabulator-tables",
+        "@tinymce/tinymce-svelte",
+        "svelecte",
+        "signature_pad"
+      ]
+    },
     build: {
       target: "esnext"
     }
   },
-  site: `http://astro.build`
+  site: "https://svelte-form-builder-docs.vercel.app"
 });
