@@ -180,7 +180,7 @@ export const SIDEBAR: Sidebar = {
       { text: "Calculation", link: "en/conditions/actions/calculation" },
     ],
     Licensing: [
-      { text: "GPL-3.0", link: "en/license/gpl3" },
+      { text: "MIT", link: "en/license/mit" },
       { text: "Third Party Notices", link: "en/license/notices" },
     ],
 

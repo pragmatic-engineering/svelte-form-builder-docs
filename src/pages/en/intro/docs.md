@@ -46,6 +46,6 @@ Business analysts and operational teams can assemble and adjust forms without ow
 
 ## Open source
 
-Svelte Form Builder is open source under [GPL-3.0](/en/license/gpl3). All components and features are part of the single Community package.
+Svelte Form Builder is open source under [MIT](/en/license/mit). All components and features are part of the single Community package.
 
 See [Installation](/en/intro/install) for setup instructions.
