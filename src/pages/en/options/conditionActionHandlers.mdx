@@ -1,0 +1,61 @@
+---
+title: Condition Action Handlers
+description: conditionActionHandlers
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Lets you override or extend condition actions with your own functions.
+
+### Type
+
+```ts
+type ConditionActionHandler = (context: {
+  action: ConditionAction;
+  field?: Field;
+  phase: "evaluate" | "undo";
+}) => void | Promise<void>;
+
+interface BuilderOptions {
+  conditionActionHandlers?: Record<string, ConditionActionHandler>;
+}
+```
+
+### Handler keys
+
+- **Custom Function** actions call the handler whose key matches the action's `callbackName`.
+- `redirect` overrides the Redirect action.
+- `webhook` overrides the Send Webhook action.
+- `showResult` overrides the Show Result Screen action.
+
+### Notes
+
+- Handlers receive `phase: "evaluate"` when the condition becomes active and `phase: "undo"` when it stops matching.
+- Handlers can return a Promise.
+- Errors thrown by handlers are caught and logged to the console.
+
+### Example
+
+```ts
+const options: Partial<BuilderOptions> = {
+  conditionActionHandlers: {
+    notifyTeam: async ({ action, field, phase }) => {
+      console.log(action.callbackName, field?.htmlAttributes.name, phase);
+    },
+    redirect: async ({ action }) => {
+      console.log("Redirect to", action.url);
+    },
+    webhook: async ({ action, field }) => {
+      console.log("Webhook", action.url, field?.htmlAttributes.name);
+    },
+    showResult: async ({ action }) => {
+      console.log("Result", action.message);
+    },
+  },
+};
+```

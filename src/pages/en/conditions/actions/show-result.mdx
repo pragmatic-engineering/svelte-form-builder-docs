@@ -1,0 +1,30 @@
+---
+title: Show Result Screen
+description: Conditions Actions
+layout: ../../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+Shows a result dialog over the form when the terms are met.
+
+## Options
+
+- **Result Title**: heading shown at the top of the dialog.
+- **Result Text**: message shown below the heading.
+
+## Behavior
+
+- The dialog has a **Close** button.
+- When the terms are no longer met, the result dialog is cleared.
+- If `conditionActionHandlers.showResult` is set, the handler runs instead of the built-in dialog.
+
+```ts
+const options: Partial<BuilderOptions> = {
+  conditionActionHandlers: {
+    showResult: async ({ action }) => {
+      console.log(action.message?.title, action.message?.text);
+    },
+  },
+};
+```

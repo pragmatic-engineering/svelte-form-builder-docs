@@ -1,0 +1,49 @@
+---
+title: Send Webhook
+description: Conditions Actions
+layout: ../../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+Sends form data to a URL with an HTTP `POST` request when the terms are met.
+
+## Options
+
+- **URL**: the webhook endpoint.
+
+## Behavior
+
+The default handler sends JSON with this shape:
+
+```json
+{
+  "event": "svelte-form-builder:condition-action",
+  "action": { "id": "action-id", "action": 18 },
+  "field": {
+    "id": "field-id",
+    "name": "fieldName",
+    "componentName": "Text",
+    "value": "value"
+  },
+  "data": []
+}
+```
+
+- If serialization fails, `data` is an empty array so the payload stays valid.
+- If `conditionActionHandlers.webhook` is set, the handler runs instead of the default request.
+- The webhook runs only when the terms become true. It is not undone and errors are caught and logged.
+
+```ts
+const options: Partial<BuilderOptions> = {
+  conditionActionHandlers: {
+    webhook: async ({ action, field }) => {
+      await fetch(action.url!, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ field: field?.htmlAttributes.name }),
+      });
+    },
+  },
+};
+```

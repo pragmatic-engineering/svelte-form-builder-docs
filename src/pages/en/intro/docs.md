@@ -4,7 +4,7 @@ description: Introduction to Svelte Form Builder
 layout: ../../../layouts/MainLayout.astro
 ---
 
-Svelte Form Builder is a no-code/low-code drag-and-drop form builder for <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer">Svelte</a>. It provides a complete visual builder, 33 components, condition management, and a fully typed TypeScript API. Teams can create, edit, preview, export, and import forms, and extend the builder with custom components.
+Svelte Form Builder is a no-code/low-code drag-and-drop form builder for <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer">Svelte</a>. It provides a complete visual builder, 34 components, condition management, and a fully typed TypeScript API. Teams can create, edit, preview, export, and import forms, and extend the builder with custom components.
 
 ## Solutions to fit any need
 
@@ -19,10 +19,13 @@ Svelte Form Builder is a no-code/low-code drag-and-drop form builder for <a href
 ## Features
 
 - Create, edit, and preview forms
+- Group fields with collapsible, repeatable Sections
+- Insert built-in or custom field presets
 - Export and import form definitions
 - Custom validation and attributes
-- Themes and custom styling
+- Themes, CSS variables, custom CSS, and custom styling
 - Responsive forms for desktop and mobile
+- Multi-page forms with page progress and navigation
 - Extend with custom components
 - Typed TypeScript API
 

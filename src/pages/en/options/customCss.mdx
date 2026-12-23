@@ -1,0 +1,43 @@
+---
+title: Custom CSS
+description: customCss
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Injects a custom stylesheet while the builder is mounted.
+
+### Type
+
+```ts
+interface BuilderOptions {
+  customCss?: string;
+}
+```
+
+### Notes
+
+- The CSS is added to a `<style data-sfb-custom-css>` element in the document head.
+- The style element updates when the option changes and is removed when the builder is destroyed.
+- Combine with [`cssVariables`](./cssVariables) and [`customClass`](./customClass) to scope styles to one form.
+
+### Example
+
+```ts
+const options: Partial<BuilderOptions> = {
+  customClass: "my-form",
+  customCss: `
+    .my-form .svelte-fb-control {
+      border-radius: 12px;
+    }
+    .my-form .svelte-fb-section-header {
+      background: var(--sfb-accent-soft);
+    }
+  `,
+};
+```

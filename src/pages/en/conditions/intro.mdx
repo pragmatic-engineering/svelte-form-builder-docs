@@ -13,7 +13,9 @@ Terms define whether or not the following action(s) are evaluated. Terms always 
 
 ## Actions
 
-Once the Terms are met, then the actions kick in. Actions can do things like hide or show other fields. This can then work in tandem with other Conditions to chain complex behaviors as needed.
+Once the Terms are met, then the actions kick in. Actions can do things like hide or show other fields, focus a field, redirect to a URL, send a webhook, run a custom callback, or show a result screen. Actions can also target display fields such as Header and Section. This can then work in tandem with other Conditions to chain complex behaviors as needed.
+
+Use [`conditionActionHandlers`](../options/conditionActionHandlers) to override or extend actions with your own functions.
 
 ### Conflicting Actions
 

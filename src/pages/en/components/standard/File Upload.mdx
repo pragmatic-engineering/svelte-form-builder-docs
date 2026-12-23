@@ -9,11 +9,26 @@ import Demo from "./_File Upload.svelte";
 
 ### Generates
 
-A standard HTML `<input type="file">` element
+A standard HTML `<input type="file">` element inside a drag-and-drop dropzone.
 
-### Notes
+### Features
 
-- Data will be base64 encoded. Try out uploading a file, then going to the Preview tab and using the Serialize tool.
+- Drag and drop files onto the dropzone, or click to choose files.
+- Shows the selected file names and an upload progress bar.
+- Validates file size and type before reading or uploading files.
+- Supports single or multiple files through the standard `multiple` attribute.
+
+### Unique Properties
+
+Data attributes configure upload validation:
+
+- **Max File Size (MB)** (`maxFileSizeMB`): maximum size for each file.
+- **Allowed File Types** (`allowedFileTypes`): comma-separated file types, such as `image/*,.pdf`. The standard `accept` attribute is also checked.
+
+### Serialization and uploads
+
+- By default, each file is read as base64 and serialized as `{ name, size, type, base64 }`.
+- Use the [`fileUploadHandler`](../../options/fileUploadHandler) option to replace base64 reading with your own upload logic and report progress.
 
 ### Demo
 

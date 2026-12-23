@@ -1,0 +1,34 @@
+---
+title: Custom Class
+description: customClass
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Adds a class name to the builder root element.
+
+### Type
+
+```ts
+interface BuilderOptions {
+  customClass?: string;
+}
+```
+
+### Notes
+
+- Use this class to scope [`customCss`](./customCss) to this builder instance.
+- The class is added next to the built-in root class.
+
+### Example
+
+```ts
+const options: Partial<BuilderOptions> = {
+  customClass: "my-form",
+};
+```

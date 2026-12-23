@@ -1,0 +1,77 @@
+---
+title: Field Presets
+description: fieldPresets
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Adds custom field presets to the component palette, or replaces built-in presets.
+
+### Type
+
+```ts
+type FieldPresetField = Partial<Field> & { componentName: FormComponentsType };
+
+interface FieldPreset {
+  id: string;
+  label: string;
+  description?: string;
+  icon?: string;
+  keywords?: string[];
+  rows: FieldPresetField[][];
+}
+
+interface BuilderOptions {
+  fieldPresets?: FieldPreset[];
+}
+```
+
+### Built-in presets
+
+- **Contact Details**: Full Name, Email Address, and Phone Number.
+- **Address**: Street Address, City, State / Region, and Postal Code.
+- **Appointment**: Preferred Date and Preferred Time.
+
+### Notes
+
+- Each entry in `rows` is one row. Each field in a row gets its own column.
+- A custom preset with the same `id` as a built-in preset replaces it.
+- Presets appear under **Presets** in the component filter and in keyword search results.
+- `icon` accepts an HTML string, such as an SVG.
+- Selecting a preset inserts its rows into the active tab. `editOnAdd` opens the property panel for the first added field when enabled.
+
+### Example
+
+```ts
+const options: Partial<BuilderOptions> = {
+  fieldPresets: [
+    {
+      id: "emergency-contact",
+      label: "Emergency Contact",
+      description: "Name and phone number for an emergency contact.",
+      keywords: ["contact", "phone"],
+      rows: [
+        [
+          {
+            componentName: "Text",
+            labelAttributes: { label: "Contact Name" },
+            htmlAttributes: { required: true },
+          },
+          {
+            componentName: "Text",
+            labelAttributes: { label: "Contact Phone" },
+            htmlAttributes: { required: true },
+          },
+        ],
+      ],
+    },
+  ],
+};
+```
+
+See [Presets](../component-selection/presets) for palette behavior.

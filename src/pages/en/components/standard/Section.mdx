@@ -1,0 +1,40 @@
+---
+title: Section
+description: Section Component
+layout: ../../../../layouts/MainLayout.astro
+---
+
+### Generates
+
+A visual group for the rows below the Section, up to the next Section.
+
+### Notes
+
+- Add or drag fields into the rows below the Section to place them inside it. The section heading uses the field label.
+- Sections appear in preview and render views, including multi-field rows inside the section.
+- Validation skips fields in hidden or collapsed sections.
+- The Show and Hide condition actions can target a Section.
+
+### Unique Properties
+
+- **Collapsible** (default `true`): users can expand and collapse the section in preview and render views.
+- **Collapsed by Default** (default `false`): opens the section in the closed state.
+- **Repeatable** (default `false`): lets users add copies of the section with their fields in preview and render views.
+- **Repeat Label** (default `Item`): label used for repeated items.
+- **Max Repeats** (default `0`): maximum number of copies. `0` means no limit.
+
+### Example
+
+```ts
+{
+  componentName: "Section",
+  labelAttributes: { label: "Shipping Address" },
+  dataAttributes: [
+    { name: "collapsible", value: true },
+    { name: "collapsed", value: false },
+    { name: "repeatable", value: true },
+    { name: "repeatLabel", value: "Address" },
+    { name: "maxItems", value: 3 },
+  ],
+}
+```

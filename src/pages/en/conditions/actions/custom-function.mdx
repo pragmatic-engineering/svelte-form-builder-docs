@@ -1,0 +1,31 @@
+---
+title: Custom Function
+description: Conditions Actions
+layout: ../../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+Calls a named function from `conditionActionHandlers`.
+
+## Options
+
+- **Callback Name**: the key of the handler in `conditionActionHandlers`.
+
+## Behavior
+
+- The handler runs when the terms are met and again with `phase: 'undo'` when the terms are no longer met.
+- The handler receives `{ action, field, phase }` and can be synchronous or asynchronous.
+- Errors are caught and logged.
+
+```ts
+const options: Partial<BuilderOptions> = {
+  conditionActionHandlers: {
+    notifyTeam: async ({ action, field, phase }) => {
+      console.log(action.callbackName, field?.htmlAttributes.name, phase);
+    },
+  },
+};
+```
+
+See [Condition Action Handlers](../../options/conditionActionHandlers) for the handler types and override keys.

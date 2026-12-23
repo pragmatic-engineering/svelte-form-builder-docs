@@ -1,0 +1,29 @@
+---
+title: Redirect
+description: Conditions Actions
+layout: ../../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+Navigates to a URL when the terms are met.
+
+## Options
+
+- **URL**: the destination address.
+
+## Behavior
+
+- Uses `window.location.assign(url)` by default.
+- If `conditionActionHandlers.redirect` is set, the handler runs instead of the default navigation.
+- Redirect cannot be undone.
+
+```ts
+const options: Partial<BuilderOptions> = {
+  conditionActionHandlers: {
+    redirect: async ({ action }) => {
+      console.log("Would redirect to", action.url);
+    },
+  },
+};
+```

@@ -1,0 +1,21 @@
+---
+title: Presets
+description: Field Presets
+layout: ../../../layouts/MainLayout.astro
+---
+
+Presets insert a ready-made group of fields and rows into the active tab.
+
+### Built-in presets
+
+- **Contact Details**: Full Name, Email Address, and Phone Number.
+- **Address**: Street Address, City, State / Region, and Postal Code.
+- **Appointment**: Preferred Date and Preferred Time.
+
+Open the component filter and select **Presets** to see all presets, or select a single preset by name. Presets also appear in keyword search results.
+
+Selecting a preset adds its rows to the active tab. The first added field is selected, and `editOnAdd` opens its property panel when enabled.
+
+### Custom presets
+
+Add custom presets with the [`fieldPresets`](../options/fieldPresets) option. A custom preset with the same `id` as a built-in preset replaces it.

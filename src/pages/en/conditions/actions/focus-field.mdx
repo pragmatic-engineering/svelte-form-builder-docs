@@ -1,0 +1,18 @@
+---
+title: Focus Field
+description: Conditions Actions
+layout: ../../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+Moves focus to a target field and scrolls it into view.
+
+## Options
+
+- **Target**: the field to focus.
+
+## Behavior
+
+- Waits for the DOM update, then calls `focus()` and scrolls the field to the center of the viewport.
+- Focus cannot be undone when the terms are no longer met.

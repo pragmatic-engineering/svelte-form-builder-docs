@@ -46,3 +46,12 @@ let options: BuilderOptions = {
 5. Click and drag a tab left or right to reorder it. The new order is saved to the form definition. The tab strip scrolls horizontally when it does not fit.
 
 <Demo client:load />
+
+### Page navigation and progress
+
+In preview and render views, forms with more than one tab show a progress bar, page count, and **Back** and **Next** buttons.
+
+- **Next** and forward tab clicks validate the current page when `validatePages` is `true` (the default). Errors appear in the page error panel and in a toast.
+- **Back** and previous tab clicks move to the previous page without validating.
+- Set [`validatePages`](../options/validatePages) to `false` to disable validation during page navigation.
+- Form submission always validates the form before calling [`onSubmit`](../options/onSubmit).

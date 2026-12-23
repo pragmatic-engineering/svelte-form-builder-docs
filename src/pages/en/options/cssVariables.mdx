@@ -1,0 +1,39 @@
+---
+title: CSS Variables
+description: cssVariables
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Sets CSS custom properties on the builder root for themes and custom styles.
+
+### Type
+
+```ts
+interface BuilderOptions {
+  cssVariables?: Record<string, string>;
+}
+```
+
+### Notes
+
+- Names that start with `--` are used as-is. Other names get the `--sfb-` prefix, so `accent` sets `--sfb-accent`.
+- Use these variables in [`customCss`](./customCss) or in component styles.
+- Common variables: `--sfb-surface`, `--sfb-surface-alt`, `--sfb-text`, `--sfb-text-muted`, `--sfb-border`, `--sfb-accent`, `--sfb-accent-soft`, `--sfb-danger`, `--sfb-danger-soft`, and `--sfb-input-bg`.
+
+### Example
+
+```ts
+const options: Partial<BuilderOptions> = {
+  cssVariables: {
+    accent: "#0f766e",
+    "sfb-border": "#99f6e4",
+    "--my-custom-gap": "12px",
+  },
+};
+```

@@ -1,0 +1,38 @@
+---
+title: Validate Pages
+description: validatePages
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Controls whether the current page is validated before moving forward in preview and render views.
+
+### Type
+
+```ts
+interface BuilderOptions {
+  validatePages?: boolean;
+}
+```
+
+### Values
+
+- `true`
+- `false`
+
+### Default
+
+- `true`
+
+### Notes
+
+- When enabled, **Next** and forward tab clicks validate the fields on the current page first.
+- Validation errors appear in the page error panel and in a toast, and navigation stays on the current page.
+- **Back** and previous tab clicks do not validate.
+- Form submission always validates the form before calling [`onSubmit`](./onSubmit), even when `validatePages` is false.
+- Page progress and Back/Next controls appear in preview and render views when the form has more than one tab.

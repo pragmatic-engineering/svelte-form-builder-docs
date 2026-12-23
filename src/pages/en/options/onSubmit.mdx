@@ -1,0 +1,43 @@
+---
+title: On Submit
+description: onSubmit
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Handles form submission in the render view.
+
+### Type
+
+```ts
+interface BuilderOptions {
+  onSubmit?: (data: SerializeResult[], event?: SubmitEvent) => void | Promise<void>;
+}
+```
+
+### Notes
+
+- In the render view, the form is wrapped in a `<form>` element. A submit button with `type="submit"` triggers submission.
+- Submission validates user input first. If validation fails, the builder opens the first tab with an error and shows a toast.
+- After validation passes, `data` contains the serialized form data from `RenderManager.serialize()`.
+- `onSubmit` can be synchronous or asynchronous.
+
+### Example
+
+```ts
+const options: Partial<BuilderOptions> = {
+  view: "render",
+  onSubmit: async (data) => {
+    await fetch("/api/forms", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+  },
+};
+```

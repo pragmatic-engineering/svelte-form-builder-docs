@@ -32,3 +32,29 @@ formDefinition: [
 
 - Each tab holds rows, and each row holds one or more fields.
 - If you omit `formDefinition`, the builder starts with no definition.
+- Each new `<FormBuilder>` mount loads its own `formDefinition`. A second mount does not reuse the first mount's definition.
+
+### Reloading a definition
+
+Use `reloadFormDefinition()` to load a new definition into the mounted builder without remounting it:
+
+```ts
+import {
+  reloadFormDefinition,
+  type FormDefinition,
+  type Condition,
+} from "@pragmatic-engineering/svelte-form-builder-community";
+
+let nextDefinition: FormDefinition[] = [];
+let nextConditions: Condition[] = [];
+
+await reloadFormDefinition({
+  formDefinition: nextDefinition,
+  conditions: nextConditions,
+});
+```
+
+- `reloadFormDefinition()` accepts a `FormDefinition[]`, or an object with `formDefinition` and optional `conditions`.
+- A `FormBuilder` must be mounted before you call it. Otherwise it rejects with `Cannot reload the form definition: no FormBuilder is mounted.`
+- Reloading resets the selected field, property panel, mobile panel, tab properties, condition result, and collapsed sections.
+- Keep only one builder active at a time. Builder state is shared between active instances.

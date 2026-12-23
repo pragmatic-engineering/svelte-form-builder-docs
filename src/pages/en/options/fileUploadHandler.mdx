@@ -1,0 +1,55 @@
+---
+title: File Upload Handler
+description: fileUploadHandler
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Replaces the default base64 file reader with your own upload logic.
+
+### Type
+
+```ts
+type FileUploadHandler = (
+  file: File,
+  context: {
+    field: Field;
+    onProgress?: (percent: number) => void;
+  }
+) => unknown | Promise<unknown>;
+
+interface BuilderOptions {
+  fileUploadHandler?: FileUploadHandler;
+}
+```
+
+### Notes
+
+- Without a handler, File Upload reads the file as base64 and stores `{ name, size, type, base64 }` for each file.
+- With a handler, the returned value is stored in the serialized upload data for that file.
+- Call `onProgress(percent)` with a number from `0` to `100` to update the upload progress bar.
+- File size and type validation runs before the handler.
+- If the handler throws, the component shows an upload error for that file.
+- Configure size and type limits with the File Upload `maxFileSizeMB` and `allowedFileTypes` data attributes, or the standard `accept` attribute.
+
+### Example
+
+```ts
+const options: Partial<BuilderOptions> = {
+  fileUploadHandler: async (file, { field, onProgress }) => {
+    const body = new FormData();
+    body.append("file", file);
+    body.append("field", field.htmlAttributes.name ?? "");
+
+    onProgress?.(25);
+    const response = await fetch("/api/upload", { method: "POST", body });
+    onProgress?.(100);
+    return await response.json();
+  },
+};
+```
