@@ -1,0 +1,59 @@
+---
+title: Disabled Condition Actions
+description: disabledConditionActions
+layout: ../../../layouts/MainLayout.astro
+---
+
+### Property
+
+- `{frontmatter.description}`
+
+### Purpose
+
+Hides selected condition actions in the builder and blocks them when conditions are evaluated or validated.
+
+### Type
+
+```ts
+import type {
+  BuilderOptions,
+  ConditionActionName,
+  ConditionActionOption
+} from "@pragmatic-engineering/svelte-form-builder-community";
+
+interface BuilderOptions {
+  disabledConditionActions?: (ConditionActionOption | ConditionActionName)[];
+}
+```
+
+### Values
+
+Accepts enum values and stable string names, mixed in the same list:
+
+```ts
+const options: Partial<BuilderOptions> = {
+  disabledConditionActions: [
+    ConditionActionOption.Webhook,
+    "Redirect",
+    ConditionActionOption.CustomFunction,
+    ConditionActionOption.ShowResult
+  ]
+};
+```
+
+String names are the canonical enum member names: `None`, `Show`, `Hide`, `Require`, `UnRequire`, `Enable`, `Disable`, `ShowTab`, `HideTab`, `ActivateTab`, `SkipToField`, `ShowMessage`, `Clear`, `Copy`, `Calculation`, `CustomFunction`, `Redirect`, `FocusField`, `Webhook`, and `ShowResult`. Matching is exact and case-sensitive.
+
+### Default
+
+- Empty. All actions stay available when the option is omitted or empty.
+
+### Notes
+
+- Disabled actions do not appear in the **DO** action picker.
+- New actions use the first allowed action that is not `None` as their default.
+- Disabled actions do not run during condition evaluation and are not undone.
+- `BuilderAPI.validate()` and `validateDefinitions()` report an error for each condition action that is disabled.
+- [`validateDefinition()`](../api/definition-validation) reports `disabled-condition-action` errors.
+- [`evaluateConditions()`](../api/condition-evaluator) reports `disabled-condition-action` errors and does not apply the action.
+- Unknown string names are ignored.
+- Import `ConditionActionOption` from the package root. See [Condition Enums](../api/condition-enums) for the runtime enum exports and name helpers.

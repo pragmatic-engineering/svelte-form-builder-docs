@@ -65,6 +65,7 @@ export const SIDEBAR: Sidebar = {
       { text: "disableCategories", link: "en/options/disableCategories" },
       { text: "disableComponents", link: "en/options/disableComponents" },
       { text: "disabledBuildTools", link: "en/options/disabledBuildTools" },
+      { text: "disabledConditionActions", link: "en/options/disabledConditionActions" },
       { text: "disabledHtmlAttributes", link: "en/options/disabledHtmlAttributes" },
       { text: "disableDragNDropComponents", link: "en/options/disableDragNDropComponents" },
       { text: "disableDragNDropComponentSelection", link: "en/options/disableDragNDropComponentSelection" },
@@ -193,6 +194,12 @@ export const SIDEBAR: Sidebar = {
       { text: "Focus Field", link: "en/conditions/actions/focus-field" },
       { text: "Send Webhook", link: "en/conditions/actions/webhook" },
       { text: "Show Result Screen", link: "en/conditions/actions/show-result" },
+    ],
+    API: [
+      { text: "Definition Validation", link: "en/api/definition-validation" },
+      { text: "Condition Evaluator", link: "en/api/condition-evaluator" },
+      { text: "Condition Enums", link: "en/api/condition-enums" },
+      { text: "Conditions Behavior Contract", link: "en/api/conditions-contract" },
     ],
     Licensing: [
       { text: "MIT", link: "en/license/mit" },

@@ -1,0 +1,101 @@
+---
+title: Definition Validation
+description: validateDefinition
+layout: ../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+`validateDefinition()` checks a saved or imported form definition in Node or the browser. It does not use the DOM, Svelte stores, or a mounted `FormBuilder`, and it does not mutate its input.
+
+## Import
+
+```ts
+import {
+  ConditionActionOption,
+  validateDefinition
+} from "@pragmatic-engineering/svelte-form-builder-community";
+```
+
+## Signature
+
+```ts
+function validateDefinition(
+  definition: DefinitionValidationInput,
+  options?: ValidateDefinitionOptions
+): DefinitionValidationResult;
+```
+
+## Input
+
+`definition` can be:
+
+- a `FormDefinition[]` list;
+- an exported definition object with `formDefinition` and optional `conditions`;
+- a single tab object with `rows`;
+- a JSON string.
+
+When the input is a `FormDefinition[]` list, pass conditions in `options.conditions`.
+
+## Options
+
+```ts
+interface ValidateDefinitionOptions {
+  disableComponents?: FormComponentsType[];
+  disabledComponents?: FormComponentsType[]; // alias
+  disabledConditionActions?: (ConditionActionOption | ConditionActionName)[];
+  componentOptions?: ComponentOptions[];
+  conditions?: Condition[];
+}
+```
+
+The option names match the corresponding [`BuilderOptions`](../options/conditions).
+
+## Result
+
+```ts
+interface DefinitionValidationResult {
+  valid: boolean;
+  errors: Array<{
+    path: string;
+    message: string;
+    code?: string;
+  }>;
+}
+```
+
+`path` points to the failing part of the definition, for example `formDefinition[0].rows[0].fields[0].componentName` or `conditions[0].actions[1].action`.
+
+## Checks
+
+- JSON syntax and root shape.
+- Tab, row, and field shapes.
+- Unknown and disabled components.
+- Missing, duplicate, or invalid field IDs, names, labels, and choice values.
+- Invalid numeric limits and ranges such as `min`/`max`, `maxItems`, `maxFileSizeMB`, `minRequiredRows`, `countStars`, and `ratingStep`.
+- Condition IDs, priorities, match modes, terms, operators, targets, and actions.
+- Duplicate condition, term, and action IDs.
+- Action-specific requirements such as targets, callback names, URLs, equations, messages, and decimal places.
+- Disabled condition actions.
+- Custom `componentOptions.validateDefinition` hooks for matching fields. Hook errors use the `component-validation` code; thrown errors use `validation-hook-error`.
+
+## Example
+
+```ts
+const result = validateDefinition(definition, {
+  disableComponents: ["Table"],
+  disabledConditionActions: [ConditionActionOption.Webhook, "Redirect"]
+});
+
+if (!result.valid) {
+  for (const error of result.errors) {
+    console.log(error.path, error.message, error.code);
+  }
+}
+```
+
+## Notes
+
+- The validator is separate from `BuilderAPI.validate()` and the builder tools, which keep their current behavior.
+- Use [`evaluateConditions()`](../api/condition-evaluator) to compute field state and values from a valid definition and submitted answers.
+- See [Custom Definition Validation](../components/custom-components/definition-validation) for the component hook.

@@ -27,3 +27,5 @@ Each condition contains an optional name, a match mode, terms, and actions. See 
 - Build conditions in the Conditions view, then read them from the serialized definition returned by `DefinitionManager.getData()`.
 - Pass saved conditions back in `options.conditions` or in an imported definition to restore them.
 - Use [`conditionActionHandlers`](./conditionActionHandlers) to override or extend condition actions.
+- Use [`disabledConditionActions`](./disabledConditionActions) to hide selected actions and block them during evaluation.
+- Validate saved definitions with [`validateDefinition()`](../api/definition-validation) and evaluate submitted answers with [`evaluateConditions()`](../api/condition-evaluator).

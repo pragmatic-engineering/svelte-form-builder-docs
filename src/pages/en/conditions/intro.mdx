@@ -15,8 +15,18 @@ Terms define whether or not the following action(s) are evaluated. Terms always 
 
 Once the Terms are met, then the actions kick in. Actions can do things like hide or show other fields, focus a field, redirect to a URL, send a webhook, run a custom callback, or show a result screen. Actions can also target display fields such as Header and Section. This can then work in tandem with other Conditions to chain complex behaviors as needed.
 
-Use [`conditionActionHandlers`](../options/conditionActionHandlers) to override or extend actions with your own functions.
+Use [`conditionActionHandlers`](../options/conditionActionHandlers) to override or extend actions with your own functions. Use [`disabledConditionActions`](../options/disabledConditionActions) to hide selected actions in the builder and block them during evaluation.
 
 ### Conflicting Actions
 
 Note that actions that have direct opposites such as Hide/Show on the same field are considered conflicting. This is rare but can be resolved via whichever Condition has highest priority.
+
+### Conditions in preview and render
+
+Conditions run only in the `preview` and `render` views. They do not change the definition in the `build` view. Read the [Conditions Behavior Contract](../api/conditions-contract) for the exact rules for actions, values, undo, priority, cascading, serialization, and validation.
+
+### Server-side and saved-definition APIs
+
+- [`validateDefinition()`](../api/definition-validation) checks a saved or imported definition without a browser.
+- [`evaluateConditions()`](../api/condition-evaluator) computes field state, effective values, and messages from a definition and submitted answers without a browser.
+- [Condition Enums](../api/condition-enums) lists the enum exports, stable names, and conversion helpers.

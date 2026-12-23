@@ -1,0 +1,123 @@
+---
+title: Condition Evaluator
+description: evaluateConditions
+layout: ../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+`evaluateConditions()` computes field state, effective values, and messages from a saved definition and submitted answers in Node or the browser. It is pure: it does not use the DOM, Svelte stores, or mounted components, and it does not change the input definition or answers.
+
+## Import
+
+```ts
+import {
+  ConditionActionOption,
+  evaluateConditions
+} from "@pragmatic-engineering/svelte-form-builder-community";
+```
+
+## Signature
+
+```ts
+function evaluateConditions(
+  definition: DefinitionValidationInput,
+  answers?: Record<string, unknown>,
+  options?: EvaluateConditionsOptions
+): ConditionEvaluationResult;
+```
+
+## Input
+
+`definition` accepts:
+
+- an object with `formDefinition` and `conditions`;
+- a JSON string, for example from `BuilderAPI.getDefinitionData()`;
+- a `FormDefinition[]` list;
+- a single tab object with `rows`.
+
+When you pass a `FormDefinition[]` list, pass conditions in `options.conditions`.
+
+`answers` is a plain object keyed by field `htmlAttributes.name`. Values use the same shapes the renderer produces for each component. If an answer is missing, the field default value from the definition is used.
+
+## Options
+
+```ts
+interface EvaluateConditionsOptions {
+  conditions?: Condition[];
+  disabledConditionActions?: (ConditionActionOption | ConditionActionName)[];
+  allowedConditionActions?: (ConditionActionOption | ConditionActionName)[];
+  strict?: boolean;
+}
+```
+
+- `disabledConditionActions`: blocks actions. Accepts enum values and string names. Blocked actions return a `disabled-condition-action` error.
+- `allowedConditionActions`: optional allow-list. Actions outside the list return a `disallowed-condition-action` error. `None` is always allowed as a no-op.
+- `conditions`: conditions when the definition input is a `FormDefinition[]` list.
+- `strict`: default `true`. It reports broken field references and invalid term or action shapes. If `false`, broken references and invalid terms are ignored, but unsupported, disabled, and disallowed actions still return errors.
+
+## Supported actions
+
+- `Show`
+- `Hide`
+- `Require`
+- `UnRequire`
+- `Enable`
+- `Disable`
+- `ShowMessage`
+- `None` (no-op)
+
+Other actions, such as `Clear`, `Copy`, `Calculation`, `Webhook`, `Redirect`, `CustomFunction`, `ShowResult`, and tab actions, return an `unsupported-condition-action` error.
+
+## Result
+
+```ts
+interface ConditionEvaluationResult {
+  valid: boolean;
+  errors: Array<{
+    conditionId?: string;
+    message: string;
+    code?: string;
+  }>;
+  fields: Record<string, {
+    visible: boolean;
+    required: boolean;
+    disabled: boolean;
+  }>;
+  values: Record<string, unknown>;
+  messages: Array<{ text: string; type?: string; duration?: number }>;
+}
+```
+
+- `fields` has an entry for every input field in the definition. Keys use `htmlAttributes.name`, or `htmlAttributes.id` when the name is missing.
+- `values` has the effective value for every input field. `Hide` clears an input value to `null` and disables the input. `Show` makes the input visible and enabled again but does not restore the old value.
+- `messages` contains `ShowMessage` output in evaluation order. `type` defaults to `"info"`. `duration` is present when the action sets it.
+- With the default `strict: true`, `valid` is `false` when any error exists.
+
+## Behavior
+
+- Evaluation skips conditions with `disabled: true`.
+- Supports `ALL` and `ANY` match modes, all term operators, field values and `OtherField` term values, and the package empty-value rules (`undefined`, `null`, `""`, `false`, and `[]` are empty).
+- Priority conflicts, opposite actions, multiple matching conditions, shared active actions, cascading, and undo follow the browser rules. A higher-priority active condition blocks a conflicting lower-priority action. An inactive condition runs the opposite action during undo.
+- `ShowMessage` actions run in this evaluator and appear in `messages`. Initial-load skips from the browser renderer do not apply.
+- Errors cover missing term fields, missing action targets, invalid operators, invalid actions, and unsupported or blocked actions.
+
+For server validation, use `fields[name].visible`, `fields[name].required`, and `fields[name].disabled` together with `values[name]`. Do not require or accept hidden or disabled field values. See the [Conditions Behavior Contract](./conditions-contract) for the exact browser rules.
+
+## Example
+
+```ts
+const result = evaluateConditions(
+  definition,
+  { source: "yes", notes: "Keep this" },
+  { disabledConditionActions: [ConditionActionOption.Webhook, "Redirect"] }
+);
+
+if (!result.valid) {
+  console.log(result.errors);
+}
+
+for (const [name, state] of Object.entries(result.fields)) {
+  console.log(name, state.visible, state.required, state.disabled, result.values[name]);
+}
+```

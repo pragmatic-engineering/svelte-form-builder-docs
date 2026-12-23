@@ -1,0 +1,67 @@
+---
+title: Conditions Behavior Contract
+description: Browser condition behavior, serialization, and validation rules
+layout: ../../../layouts/MainLayout.astro
+---
+
+Conditions run only in the `preview` and `render` views. They do not change the definition in the `build` view. This page describes the exact browser behavior so a server can apply the same rules with [`evaluateConditions()`](./condition-evaluator).
+
+## Field actions
+
+- **Show**: sets `hidden = false`. For input fields that can be used in conditions, it also sets `htmlAttributes.disabled = false`. It does not change `required`. It does not restore a value cleared by `Hide`. Display and container fields (`Button`, `Header`, `Paragraph`, `Divider`, `Section`, `Audio`, `Video`, `Link`, `Picture`, `Canvas`) only get `hidden = false`.
+- **Hide**: sets `hidden = true`. For input fields, if `htmlAttributes.value` is not `undefined`, it sets `value = null`, then sets `htmlAttributes.disabled = true`. It does not call `customClear`, so internal component state can stay in memory. Display and container fields only get `hidden = true`; their value and `disabled` state do not change.
+- **Disable**: sets `htmlAttributes.disabled = true`. It keeps `hidden` and `htmlAttributes.value`.
+- **Enable**: sets `htmlAttributes.disabled = false`. It keeps `hidden` and `htmlAttributes.value`.
+- **Require**: sets `htmlAttributes.required = true`. It does not change the value, `hidden`, or `disabled` state.
+- **UnRequire**: sets `htmlAttributes.required = false`.
+- **Clear**: if the mounted component has a `customClear` function, the action calls it and stops. Built-in `customClear` functions are:
+  - `File Upload`: clears selected files, uploaded entries, errors, progress, and pending upload.
+  - `Signature`: clears the pad and sets `htmlAttributes.value = null`.
+  - `Stars`: sets `score = 0` and `htmlAttributes.value = 0`.
+  - Custom components can define `customClear`.
+
+  If there is no mounted component or no `customClear`, `Checkbox Group`, `Radio Group`, and `Select` get `htmlAttributes.value = []` and `htmlAttributes.checked = false`. Every other component gets `htmlAttributes.value = ''`. `Clear` does not change `hidden`, `disabled`, or `required`. `Clear` has no undo.
+- **None**: does nothing.
+- **Copy**: copies the source field's user data to `targetObjectName`. Undo clears the target with the `Clear` rule.
+- **Calculation**: evaluates `equation` and sets `targetObjectName` to the result. Undo does nothing.
+- **ShowTab**: sets the tab element to `display: block` and runs `Show` on every field in the tab. Undo runs `HideTab`.
+- **HideTab**: sets the tab element to `display: none` and runs `Hide` on every field in the tab. Undo runs `ShowTab`.
+- **ShowResult**, **CustomFunction**, **Redirect**, **Webhook**, **FocusField**, **SkipToField**, **ShowMessage**, **ActivateTab**: side-effect actions. `ShowResult` undo clears the result screen. `CustomFunction` undo calls the handler with `phase: "undo"`. The other actions do nothing on undo.
+
+## Value and state rules
+
+- `Hide` clears the value to `null` but stores no backup. `Show` and `Enable` do not restore the old value. The form user must enter or select a value again.
+- For components that keep data outside `htmlAttributes.value`, `Hide` only clears `htmlAttributes.value`. Their internal data can remain in memory. This includes `Checkbox Group` and `Radio Group` (their "Other" text), `Stars` (its score), `File Upload` (uploaded entries), `Signature` (drawn strokes), `RichText` (editor state), and `Table` (table rows). `serialize()` still uses these component hooks when the field is enabled again. Use `Clear` to clear internal component data.
+- `Require` and `UnRequire`, `Disable` and `Enable`, and `Show` and `Hide` are opposite pairs. The action writes the field property directly. The library does not save the static value from the definition.
+- When a condition is not met, or becomes disabled, its actions are undone. `Require` undo runs `UnRequire` (`required = false`). `UnRequire` undo runs `Require` (`required = true`). `Disable` undo runs `Enable` (`disabled = false`). `Enable` undo runs `Disable` (`disabled = true`). `Show` undo runs `Hide` (clears value and disables input fields). `Hide` undo runs `Show` (shows and enables inputs without restoring the value).
+- A disabled condition does not apply its actions. If it was active, its actions are undone once and its active flags are reset.
+- Actions disabled with [`disabledConditionActions`](../options/disabledConditionActions) do not run and are not undone.
+
+## Evaluation order, priority, and cascading
+
+- Conditions are evaluated only for fields that are term sources. When a term field value changes, the manager evaluates every condition that uses that field in a term. Terms always read current field values.
+- Conditions run in the order of the `conditions` array. Actions run in the order of the condition's `actions` array, and targets run in the order of `objectNames`.
+- A lower priority number means higher priority. If a condition's terms are met and a higher-priority enabled condition also has its terms met, the lower-priority action is skipped when the two actions conflict on the same target. Conflicting pairs are `Show`/`Hide`, `Enable`/`Disable`, `Require`/`UnRequire`, and `ShowTab`/`HideTab`. Other action pairs do not block each other.
+- After all matching conditions for the trigger field run, `Undo` runs for each condition that evaluated to false. If another condition has the same action type on the same target and is still active, the `Undo` is skipped. This keeps a shared state from two conditions.
+- Actions that change a field call condition evaluation for that field. A condition can therefore trigger other conditions (cascading). A condition that keeps changing another field can create a loop.
+- On initial load, `Copy`, `Clear`, `ShowMessage`, `Calculation`, `CustomFunction`, `Redirect`, `FocusField`, `Webhook`, and `ShowResult` are skipped. `Show`, `Hide`, `Require`, `UnRequire`, `Enable`, `Disable`, `ShowTab`, `HideTab`, `ActivateTab`, and `SkipToField` run on initial load.
+
+## Serialization
+
+`RenderAPI.getData()`, `RenderManager.serialize()`, and `onSubmit(data)` use the same serialized list.
+
+- The serializer iterates mounted component instances only. An entry is included when the instance is mounted, `htmlAttributes.name` is not empty, and `htmlAttributes.disabled` is not `true`.
+- The serializer does not check `hidden`. Input fields hidden by `Hide` or `HideTab` are also disabled, so they are omitted. A hidden display field that is not disabled is still included. A field with `hidden: true` in the definition but `disabled` not set is also included.
+- A field with `disabled: true` is omitted from the serialized list, including fields disabled by `Disable` or `Hide`.
+- The value uses this order: `customGetUserData()` result (awaited), then `customUserInputSerialization()` result (awaited), then `htmlAttributes.value`. If the result is `null` or `undefined`, it becomes `''`. Values such as `false`, `0`, `[]`, and `''` stay as they are. Empty fields are still included as entries.
+- Built-in value sources: `Checkbox Group` returns the selected values plus the "Other" text, `Radio Group` returns the selected value or "Other" text, `Stars` returns its score, `File Upload` returns uploaded entries, `Signature` returns drawn strokes or `htmlAttributes.value`, and `Table` returns its live rows. Other built-in components use `htmlAttributes.value`.
+- `DefinitionManager.getData()` is different: it exports the definition and conditions, not user input values.
+- If a client sends a value for a disabled or hidden field, the browser flow does not include it when the field is disabled. The library does not parse raw client payloads on a server. A server should recompute the condition state, remove values for disabled fields (and for hidden input fields hidden by `Hide`/`HideTab`), then validate the result.
+
+## Validation
+
+- `validateUserInputs(tab?)`, `RenderAPI.validate()`, and form submit skip a field when it is hidden (`field.hidden`), disabled (`htmlAttributes.disabled`), on another tab when `tab` is given, or inside a hidden or collapsed `Section`. They also skip fields that are not mounted.
+- Standard HTML validation reads the DOM element `validity` and skips fields with no DOM element or with `disableStandardHTMLValidityCheck: true`. `componentOptions.validateUserInput` and the component's `validateUserInput` hooks also run for checked fields.
+- `required` is effective only when the field is not skipped and `htmlAttributes.required` is `true` at that moment. A field hidden or disabled by a condition is not required in validation and is omitted from serialization. A condition `Require` sets `required = true`; an active `UnRequire`, or an inactive `Require`, sets `required = false`.
+- A value sent by a client for a hidden or disabled field should be ignored or removed on the server. Do not validate it and do not use it in business logic.
+- Server-side mirror: evaluate conditions in the documented order and priority, update `hidden`, `disabled`, `required`, and values, then skip disabled and hidden fields for validation and output.

@@ -48,3 +48,9 @@ export function validateUserInput(): ValidationResult {}
 5. Enter 'valid' as the value and re-validate (you should see no errors)
 
 <Demo client:load />
+
+### Validation with conditions
+
+`validateUserInputs()`, `RenderAPI.validate()`, and form submit skip fields that are hidden, disabled, on another page, or inside a hidden or collapsed `Section`. Hidden and disabled fields are also omitted from serialized output.
+
+For server-side validation, recompute condition state with [`evaluateConditions()`](../../api/condition-evaluator), ignore or remove values for hidden and disabled fields, then validate the remaining values. See the [Conditions Behavior Contract](../../api/conditions-contract).

@@ -50,3 +50,7 @@ export function validateDefinition(): ValidationResult {}
 4. Go to the properties and add a 'form-group' class and re-validate (you should see no errors)
 
 <Demo client:load />
+
+### Validating saved definitions outside the builder
+
+Use [`validateDefinition()`](../../api/definition-validation) to validate a saved or imported definition in Node or the browser. It accepts `componentOptions` and runs each matching field's `validateDefinition` hook without a mounted `FormBuilder`.

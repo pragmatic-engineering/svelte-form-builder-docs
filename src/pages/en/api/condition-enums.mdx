@@ -1,0 +1,85 @@
+---
+title: Condition Enums
+description: Condition enum exports and stable names
+layout: ../../../layouts/MainLayout.astro
+---
+
+## Purpose
+
+The condition enums are exported from the package root as runtime values and TypeScript types. Their numeric values are stable and match saved definitions.
+
+## Enums
+
+```ts
+import {
+  ConditionActionOption,
+  ConditionMatchOn,
+  TargetOption,
+  TermOperator
+} from "@pragmatic-engineering/svelte-form-builder-community";
+```
+
+| Enum | Members |
+| --- | --- |
+| `ConditionActionOption` | `None`, `Show`, `Hide`, `Require`, `UnRequire`, `Enable`, `Disable`, `ShowTab`, `HideTab`, `ActivateTab`, `SkipToField`, `ShowMessage`, `Clear`, `Copy`, `Calculation`, `CustomFunction`, `Redirect`, `FocusField`, `Webhook`, `ShowResult` |
+| `ConditionMatchOn` | `Any`, `All` |
+| `TermOperator` | `Equals`, `NotEquals`, `StartsWith`, `NotStartsWith`, `EndsWith`, `NotEndsWith`, `GreaterThan`, `LessThan`, `Before`, `After`, `IsFilled`, `IsEmpty`, `DoesNotContain`, `Contains` |
+| `TargetOption` | `Value`, `PreDefinedValue`, `OtherField` |
+
+## Name types
+
+The package root exports name types for type-safe string names:
+
+- `ConditionActionName`
+- `ConditionMatchOnName`
+- `TermOperatorName`
+- `TargetOptionName`
+
+## Name maps
+
+These frozen maps convert enum values to canonical member names:
+
+- `conditionActionNames`
+- `conditionMatchOnNames`
+- `termOperatorNames`
+- `targetOptionNames`
+
+```ts
+import { conditionActionNames, ConditionActionOption } from "@pragmatic-engineering/svelte-form-builder-community";
+
+conditionActionNames[ConditionActionOption.Webhook]; // "Webhook"
+```
+
+## Conversion helpers
+
+```ts
+import {
+  ConditionActionOption,
+  ConditionMatchOn,
+  TargetOption,
+  TermOperator,
+  conditionActionFromName,
+  conditionActionToName,
+  conditionMatchOnFromName,
+  conditionMatchOnToName,
+  targetOptionFromName,
+  targetOptionToName,
+  termOperatorFromName,
+  termOperatorToName
+} from "@pragmatic-engineering/svelte-form-builder-community";
+
+conditionActionToName(ConditionActionOption.Webhook); // "Webhook"
+conditionActionFromName("Webhook"); // ConditionActionOption.Webhook
+conditionActionFromName("not-an-action"); // undefined
+
+termOperatorToName(TermOperator.NotEquals); // "NotEquals"
+termOperatorFromName("NotEquals"); // TermOperator.NotEquals
+
+conditionMatchOnToName(ConditionMatchOn.All); // "All"
+targetOptionToName(TargetOption.PreDefinedValue); // "PreDefinedValue"
+```
+
+- `ToName` helpers return the canonical enum member name.
+- `FromName` helpers accept a string and return `undefined` for unknown names.
+- Name matching is exact and case-sensitive.
+- [`disabledConditionActions`](../options/disabledConditionActions), [`validateDefinition()`](./definition-validation), and [`evaluateConditions()`](./condition-evaluator) accept both enum values and string names.
