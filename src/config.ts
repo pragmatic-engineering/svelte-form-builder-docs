@@ -44,7 +44,6 @@ export const SIDEBAR: Sidebar = {
   en: {
     Introduction: [
       { text: "Introduction", link: "en/intro/docs" },
-      { text: "Installation", link: "en/intro/install" },
       { text: "Terminology", link: "en/intro/terminology" },
     ],
     Options: [

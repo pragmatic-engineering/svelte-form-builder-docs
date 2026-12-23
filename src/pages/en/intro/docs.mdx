@@ -4,7 +4,30 @@ description: Introduction to Svelte Form Builder
 layout: ../../../layouts/MainLayout.astro
 ---
 
+import CopyButton from "../../../components/Common/CopyButton.svelte";
+
 Svelte Form Builder is a no-code/low-code drag-and-drop form builder for <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer">Svelte</a>. It provides a complete visual builder, 34 components, condition management, and a fully typed TypeScript API. Teams can create, edit, preview, export, and import forms, and extend the builder with custom components.
+
+## Install & Usage
+
+Requires [Svelte 5](https://svelte.dev/docs/svelte/v5-migration-guide) or newer. Node.js 22.23.4 or newer is required for local development and builds.
+
+<CopyButton text="npm install @pragmatic-engineering/svelte-form-builder-community" kbd={true} client:load></CopyButton>
+
+```svelte
+<script lang="ts">
+  import { FormBuilder } from "@pragmatic-engineering/svelte-form-builder-community";
+  import type { BuilderOptions_ as BuilderOptions } from "@pragmatic-engineering/svelte-form-builder-community";
+
+  let options: Partial<BuilderOptions> = {
+    formDefinition: []
+  };
+</script>
+
+<FormBuilder {options} />
+```
+
+The builder is interactive in the browser. In SvelteKit, render it on the client or load the component after mount if your page cannot run browser-only code during server rendering.
 
 ## Solutions to fit any need
 
@@ -49,6 +72,4 @@ Business analysts and operational teams can assemble and adjust forms without ow
 
 ## Open source
 
-Svelte Form Builder is open source under [MIT](/en/license/mit). All components and features are part of the single Community package.
-
-See [Installation](/en/intro/install) for setup instructions.
+Svelte Form Builder is open source under [MIT](/en/license/mit). All components and features are part of the single Community package. See [Third Party Software Notices](/en/license/notices) for the licenses of included third-party software.
